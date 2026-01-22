@@ -93,20 +93,13 @@ app/src/main/java/com/example/studentapp/
 The app includes sample data that is automatically initialized:
 
 **Student 1:**
-- Student ID: `STU001`
-- Password: `password123`
+- Student ID: `23012011072`
+- Password: `123456`
 - Name: Prancy Patel
 - Email: prancy.patel@uvpce.ac.in
 - Department: Computer Engineering
 - Semester: 6
 
-**Student 2:**
-- Student ID: `STU002`
-- Password: `password123`
-- Name: Jane Smith
-- Email: jane.smith@uvpce.ac.in
-- Department: Electrical Engineering
-- Semester: 6
 
 ### Sample QR Code Format
 

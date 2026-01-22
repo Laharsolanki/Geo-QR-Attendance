@@ -16,28 +16,17 @@ object DatabaseInitializer {
 
         CoroutineScope(Dispatchers.IO).launch {
             // Initialize sample students (using REPLACE strategy to always update)
+            studentDao.deleteAllStudents()
             val sampleStudent = Student(
-                studentId = "STU001",
+                studentId = "23012011072",
                 name = "Prancy Patel",
                 email = "prancy.patel@uvpce.ac.in",
                 phone = "+1234567890",
                 department = "Computer Engineering",
                 semester = "6",
-                password = "password123"
+                password = "123456"
             )
             studentDao.insertStudent(sampleStudent)
-
-            // Add another sample student
-            val sampleStudent2 = Student(
-                studentId = "STU002",
-                name = "Jane Smith",
-                email = "jane.smith@uvpce.ac.in",
-                phone = "+1234567891",
-                department = "Electrical Engineering",
-                semester = "6",
-                password = "password123"
-            )
-            studentDao.insertStudent(sampleStudent2)
 
             // Initialize sample classes (using REPLACE strategy to always update)
             val sampleClasses = listOf(

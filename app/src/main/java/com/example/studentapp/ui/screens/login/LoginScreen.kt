@@ -40,6 +40,12 @@ fun LoginScreen(
     var studentId by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
+    var showResetDialog by remember { mutableStateOf(false) }
+    var resetEmail by remember { mutableStateOf("") }
+    var otpCode by remember { mutableStateOf("") }
+    var newPassword by remember { mutableStateOf("") }
+    var confirmPassword by remember { mutableStateOf("") }
+    var resetError by remember { mutableStateOf<String?>(null) }
 
     val uiState by viewModel.uiState.collectAsState()
 
@@ -151,6 +157,23 @@ fun LoginScreen(
                 }
             }
 
+            // Success Message
+            uiState.successMessage?.let { message ->
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                    ),
+                    shape = RoundedCornerShape(8.dp)
+                ) {
+                    Text(
+                        text = message,
+                        modifier = Modifier.padding(12.dp),
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
+            }
+
             Spacer(modifier = Modifier.height(8.dp))
 
             // Login Button
@@ -175,7 +198,137 @@ fun LoginScreen(
                     )
                 }
             }
+
+            // Forgot/New Password
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
+            ) {
+                TextButton(onClick = {
+                    resetEmail = ""
+                    otpCode = ""
+                    newPassword = ""
+                    confirmPassword = ""
+                    resetError = null
+                    showResetDialog = true
+                }) {
+                    Text(
+                        text = "Forgot Password",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            }
         }
+    }
+
+    if (showResetDialog) {
+        AlertDialog(
+            onDismissRequest = { showResetDialog = false },
+            confirmButton = {
+                if (!uiState.otpSent) {
+                    TextButton(onClick = {
+                        resetError = when {
+                            resetEmail.isBlank() -> "Please enter registered email"
+                            else -> null
+                        }
+                        if (resetError == null) {
+                            viewModel.sendOtp(resetEmail.trim())
+                        }
+                    }) {
+                        Text("Send OTP")
+                    }
+                } else if (!uiState.otpVerified) {
+                    TextButton(onClick = {
+                        resetError = when {
+                            resetEmail.isBlank() -> "Please enter registered email"
+                            otpCode.isBlank() -> "Please enter OTP"
+                            else -> null
+                        }
+                        if (resetError == null) {
+                            viewModel.verifyOtp(resetEmail.trim(), otpCode.trim())
+                        }
+                    }) {
+                        Text("Verify OTP")
+                    }
+                } else {
+                    TextButton(onClick = {
+                        resetError = when {
+                            resetEmail.isBlank() -> "Please enter registered email"
+                            newPassword.isBlank() || confirmPassword.isBlank() -> "Please enter new password"
+                            newPassword.length < 6 -> "Password must be at least 6 characters"
+                            newPassword != confirmPassword -> "Passwords do not match"
+                            else -> null
+                        }
+                        if (resetError == null) {
+                            viewModel.resetPasswordWithVerifiedOtp(resetEmail.trim(), newPassword)
+                            showResetDialog = false
+                        }
+                    }) {
+                        Text("Update Password")
+                    }
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showResetDialog = false }) {
+                    Text("Cancel")
+                }
+            },
+            title = { Text("Forgot Password") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    OutlinedTextField(
+                        value = resetEmail,
+                        onValueChange = { resetEmail = it },
+                        label = { Text("Registered Email") },
+                        singleLine = true
+                    )
+                    if (uiState.otpSent) {
+                        OutlinedTextField(
+                            value = otpCode,
+                            onValueChange = { otpCode = it },
+                            label = { Text("OTP") },
+                            singleLine = true
+                        )
+                    }
+                    if (uiState.otpVerified) {
+                        OutlinedTextField(
+                            value = newPassword,
+                            onValueChange = { newPassword = it },
+                            label = { Text("New Password") },
+                            singleLine = true,
+                            visualTransformation = PasswordVisualTransformation()
+                        )
+                        OutlinedTextField(
+                            value = confirmPassword,
+                            onValueChange = { confirmPassword = it },
+                            label = { Text("Confirm Password") },
+                            singleLine = true,
+                            visualTransformation = PasswordVisualTransformation()
+                        )
+                    }
+                    resetError?.let { error ->
+                        Text(
+                            text = error,
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                    Text(
+                        text = "Password must be at least 6 characters.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    )
+                    if (uiState.otpSent && !uiState.otpVerified && uiState.otpCode != null) {
+                        Text(
+                            text = "OTP (demo): ${uiState.otpCode}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+        )
     }
 }
 

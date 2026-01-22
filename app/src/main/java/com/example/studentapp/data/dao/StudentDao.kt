@@ -23,4 +23,7 @@ interface StudentDao {
 
     @Query("SELECT * FROM students")
     fun getAllStudents(): Flow<List<Student>>
+
+    @Query("DELETE FROM students")
+    suspend fun deleteAllStudents()
 }

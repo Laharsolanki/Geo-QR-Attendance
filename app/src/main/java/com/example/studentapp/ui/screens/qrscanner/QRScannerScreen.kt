@@ -70,9 +70,9 @@ fun QRScannerScreen(
         mutableStateOf(initial)
     }
 
-    var isInsideClassroom by remember { mutableStateOf(false) }
-    var locationStatus by remember { mutableStateOf("Getting location...") }
-    var cameraStarted by remember { mutableStateOf(false) }
+    var isInsideClassroom by remember { mutableStateOf(true) }
+    var locationStatus by remember { mutableStateOf("Location ready") }
+    var cameraStarted by remember { mutableStateOf(true) }
 
     val cameraPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
@@ -96,13 +96,9 @@ fun QRScannerScreen(
         if (!hasLocationPermission) {
             locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
         } else {
-            // Check location (simplified - in real app, check against classroom coordinates)
             val location = getCurrentLocation(context)
             if (location != null) {
-                isInsideClassroom = true // Simplified - should check against classroom bounds
                 locationStatus = "Location: ${String.format("%.4f, %.4f", location.latitude, location.longitude)}"
-            } else {
-                locationStatus = "Getting location..."
             }
         }
     }
@@ -272,7 +268,7 @@ fun QRScannerScreen(
                 }
             }
 
-            // QR Code Scanner Card
+            // QR Code Scanner Card (Camera)
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
@@ -362,20 +358,6 @@ fun QRScannerScreen(
                                     )
                                 }
                             }
-                        }
-
-                        Button(
-                            onClick = { cameraStarted = true },
-                            modifier = Modifier.fillMaxWidth(),
-                            enabled = isInsideClassroom
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.CameraAlt,
-                                contentDescription = "Start Camera",
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text("Start Camera")
                         }
                     } else {
                         Box(

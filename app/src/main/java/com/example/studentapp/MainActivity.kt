@@ -22,7 +22,10 @@ class MainActivity : ComponentActivity() {
         
         enableEdgeToEdge()
         setContent {
-            StudentAppTheme {
+            StudentAppTheme(
+                darkTheme = false,
+                dynamicColor = false
+            ) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background

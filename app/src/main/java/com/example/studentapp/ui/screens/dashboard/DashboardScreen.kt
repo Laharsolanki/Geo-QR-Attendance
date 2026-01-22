@@ -147,12 +147,13 @@ fun HeaderSection(
                 text = "Attendance Portal",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                fontSize = 18.sp
+                fontSize = 18.sp,
+                color = Color(0xFF212121)
             )
             Text(
                 text = studentName,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                color = Color(0xFF757575),
                 fontSize = 14.sp
             )
         }
@@ -170,12 +171,13 @@ fun HeaderSection(
                 imageVector = Icons.Default.ArrowForward,
                 contentDescription = "Logout",
                 modifier = Modifier.size(18.dp),
-                tint = MaterialTheme.colorScheme.onSurface
+                tint = Color(0xFF212121)
             )
             Text(
                 text = "Logout",
                 style = MaterialTheme.typography.bodySmall,
-                fontSize = 12.sp
+                fontSize = 12.sp,
+                color = Color(0xFF212121)
             )
         }
     }
@@ -221,19 +223,20 @@ fun StudentProfileCard(student: com.example.studentapp.data.model.Student) {
                     text = student.name,
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp
+                    fontSize = 18.sp,
+                    color = Color(0xFF212121)
                 )
                 Text(
                     text = student.studentId,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                    color = Color(0xFF757575),
                     fontSize = 14.sp
                 )
                 student.department?.let {
                     Text(
                         text = it,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                        color = Color(0xFF757575),
                         fontSize = 14.sp
                     )
                 }
@@ -241,7 +244,7 @@ fun StudentProfileCard(student: com.example.studentapp.data.model.Student) {
                     Text(
                         text = "${it}th Semester",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                        color = Color(0xFF757575),
                         fontSize = 14.sp
                     )
                 }
@@ -298,12 +301,13 @@ fun ActionCard(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp
+                    fontSize = 16.sp,
+                    color = Color(0xFF212121)
                 )
                 Text(
                     text = description,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                    color = Color(0xFF757575),
                     fontSize = 12.sp
                 )
             }
@@ -313,7 +317,7 @@ fun ActionCard(
                 imageVector = Icons.Default.ChevronRight,
                 contentDescription = "Navigate",
                 modifier = Modifier.size(24.dp),
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                tint = Color(0xFF9E9E9E)
             )
         }
     }
@@ -343,6 +347,7 @@ fun AttendanceSummaryCard(
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
+                color = Color(0xFF212121),
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -372,7 +377,7 @@ fun AttendanceSummaryCard(
                     Text(
                         text = "Overall",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                        color = Color(0xFF757575),
                         fontSize = 14.sp
                     )
                 }
